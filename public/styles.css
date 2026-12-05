@@ -400,46 +400,18 @@ form > input:focus,
   font-size: 16px;
 }
 
-.success-shell {
-  display: grid;
-  min-height: calc(100vh - 156px);
-  place-items: center;
-  padding: 54px 24px;
+.confirmation-image-page {
+  background: #fff;
 }
-.success-panel {
-  width: min(530px, 100%);
-  text-align: center;
-  animation: enter-up 0.55s ease-out both;
+.confirmation-image-shell {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
 }
-.success-gears {
+.confirmation-image {
   display: block;
-  width: min(130px, 64vw);
-  height: min(125px, 64vw);
-  margin: 0 auto 28px;
-  filter: drop-shadow(0 10px 12px rgba(25, 117, 153, 0.1));
-}
-.success-panel .eyebrow {
-  margin-bottom: 14px;
-}
-.success-panel h1 {
-  margin-bottom: 18px;
-}
-.success-panel .intro-copy {
-  margin-inline: auto;
-}
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  margin-top: 2px;
-  color: var(--brand-deep);
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-}
-.back-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  width: min(100%, 768px);
+  height: auto;
 }
 
 @keyframes enter-up {
@@ -492,9 +464,6 @@ form > input:focus,
     max-width: 190px;
     text-align: right;
     line-height: 1.5;
-  }
-  .success-shell {
-    min-height: calc(100vh - 142px);
   }
 }
 

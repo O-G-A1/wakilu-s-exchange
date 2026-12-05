@@ -9,6 +9,7 @@ const publicFiles = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/success": ["success.html", "text/html; charset=utf-8"],
   "/success.html": ["success.html", "text/html; charset=utf-8"],
+  "/confirmation.jpeg": ["confirmation.jpeg", "image/jpeg"],
   "/styles.css": ["styles.css", "text/css; charset=utf-8"],
   "/app.js": ["app.js", "text/javascript; charset=utf-8"],
   "/gears.svg": ["gears.svg", "image/svg+xml"],
