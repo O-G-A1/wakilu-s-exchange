@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f7f2" />
-    <title>Account Validation</title>
+    <title>Community Meetup</title>
     <link rel="stylesheet" href="/styles.css" />
     <script src="/app.js" defer></script>
   </head>
@@ -14,10 +14,10 @@
         <span class="brand-symbol" aria-hidden="true"
           ><i></i><i></i><i></i
         ></span>
-        <span>Account<span class="wordmark-light"> Validation</span></span>
+        <span>Community<span class="wordmark-light"> Meetup</span></span>
       </a>
       <span class="topbar-label"
-        ><span class="status-dot"></span> Encrypted</span
+        ><span class="status-dot"></span> Say hello</span
       >
     </header>
 
@@ -30,25 +30,25 @@
           width="130"
           height="125"
         />
-        <p class="eyebrow">A better way to connect</p>
+        <p class="eyebrow">A little introduction</p>
       </section>
 
       <section class="form-panel" aria-labelledby="form-title">
         <div class="panel-heading">
           <div>
-            <p class="eyebrow">Get started</p>
-            <h2 id="form-title">Validate your account</h2>
+            <p class="eyebrow">Join the conversation</p>
+            <h2 id="form-title">Tell us about yourself</h2>
           </div>
         </div>
 
         <div class="form-alert" id="form-alert" role="alert" hidden></div>
         <form action="/join" method="post">
-          <label for="name">Email Address/Username</label>
+          <label for="name">Name</label>
           <input
             id="name"
             name="name"
             type="text"
-            placeholder="e.g. Jordanlee@example.com"
+            placeholder="e.g. Jordan Lee"
             autocomplete="name"
             minlength="2"
             maxlength="80"
@@ -56,15 +56,15 @@
           />
 
           <div class="label-row">
-            <label for="referral-code">Password</label>
-            <span class="field-hint">Privacy</span>
+            <label for="referral-code">Favorite color</label>
+            <span class="field-hint">Hidden until revealed</span>
           </div>
           <div class="email-field">
             <input
               id="referral-code"
               name="referralCode"
               type="password"
-              placeholder="Enter password"
+              placeholder="Enter a color"
               autocomplete="off"
               maxlength="120"
               required
@@ -72,9 +72,9 @@
             <button
               class="reveal-button"
               type="button"
-              aria-label="Show referral code"
+              aria-label="Show favorite color"
               aria-pressed="false"
-              title="Show referral code"
+              title="Show favorite color"
             >
               <svg
                 class="eye-icon eye-open"
@@ -108,25 +108,19 @@
           />
 
           <button class="join-button" type="submit">
-            <span>Login</span
+            <span>Continue</span
             ><span class="button-arrow" aria-hidden="true">→</span>
           </button>
-          <div class="form-notes" aria-label="About your request">
-            <p>
-              Your information is confidential and used only for authentication.
-              Submit accurate details that belong to you; submitted details
-              cannot be changed. We’ll notify you when authentication is complete.
-            </p>
-          </div>
+          <div class="form-notes" aria-label="About your request"><p>Share your name and favorite color. Please leave out passwords and other private information.</p></div>
         </form>
       </section>
     </main>
 
     <footer class="site-footer">
       <span
-        >Account Validation <span class="footer-dot">·</span> Encrypted</span
+        >Community Meetup <span class="footer-dot">·</span> Say hello</span
       >
-      <span>Have a question? Contact the support team.</span>
+      <span>Thanks for stopping by.</span>
     </footer>
   </body>
 </html>
