@@ -468,6 +468,10 @@ form > input:focus,
   .form-panel {
     padding: 22px 20px 18px;
   }
+  form > input,
+  .email-field input {
+    font-size: 16px;
+  }
   .form-panel::before {
     left: 24px;
   }
