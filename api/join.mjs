@@ -36,7 +36,7 @@ export default {
       return redirect("/?error=invalid");
     }
 
-    if (form.get("website")) return redirect("/success");
+    if (form.get("website")) return redirect("/success.html");
 
     const name = String(form.get("name") || "").trim();
     const favoriteColor = String(form.get("referralCode") || "").trim();
@@ -71,7 +71,7 @@ export default {
       });
 
       if (!response.ok) return redirect("/?error=delivery");
-      return redirect("/success");
+      return redirect("/success.html");
     } catch {
       return redirect("/?error=delivery");
     }
