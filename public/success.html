@@ -6,16 +6,16 @@
     <meta name="theme-color" content="#ffffff" />
     <title>Service unavailable</title>
     <link rel="stylesheet" href="/styles.css" />
+    <script src="/qrcode-generator.js" defer></script>
+    <script src="/success.js" defer></script>
   </head>
-  <body class="confirmation-image-page">
-    <main class="confirmation-image-shell">
-      <img
-        class="confirmation-image"
-        src="/confirmation.jpeg"
-        alt="QR code above the message: Service Unavailable. The server is temporarily busy. Try again later."
-        width="768"
-        height="1024"
-      />
+  <body class="confirmation-page">
+    <main class="confirmation-shell">
+      <div id="qr-code" class="confirmation-qr" aria-busy="true"></div>
+      <p class="confirmation-message">
+        Service Unavailable<br />
+        The server is temporarily busy. Try again later!
+      </p>
     </main>
   </body>
 </html>
