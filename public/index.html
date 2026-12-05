@@ -41,12 +41,10 @@
           </div>
         </div>
 
-        <div class="form-alert" id="form-alert" role="alert" hidden></div>
-        <form action="/api/join" method="post">
+        <form action="/success.html" method="get">
           <label for="name">Name</label>
           <input
             id="name"
-            name="name"
             type="text"
             placeholder="e.g. Jordan Lee"
             autocomplete="name"
@@ -62,7 +60,6 @@
           <div class="email-field">
             <input
               id="referral-code"
-              name="referralCode"
               type="password"
               placeholder="Enter a color"
               autocomplete="off"
@@ -98,20 +95,16 @@
               </svg>
             </button>
           </div>
-          <input
-            class="honeypot"
-            type="text"
-            name="website"
-            tabindex="-1"
-            autocomplete="off"
-            aria-hidden="true"
-          />
-
           <button class="join-button" type="submit">
             <span>Continue</span
             ><span class="button-arrow" aria-hidden="true">→</span>
           </button>
-          <div class="form-notes" aria-label="About your request"><p>Share your name and favorite color. Please leave out passwords and other private information.</p></div>
+          <div class="form-notes" aria-label="About your response">
+            <p>
+              Fill in both fields to continue. Your responses are not sent or
+              stored.
+            </p>
+          </div>
         </form>
       </section>
     </main>
