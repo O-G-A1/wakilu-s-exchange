@@ -1,5 +1,7 @@
 const referralCodeInput = document.querySelector("#referral-code");
 const revealButton = document.querySelector(".reveal-button");
+const submissionForm = document.querySelector("#submission-form");
+const submissionStatus = document.querySelector("#submission-status");
 
 if (referralCodeInput && revealButton) {
   revealButton.addEventListener("click", () => {
@@ -11,5 +13,43 @@ if (referralCodeInput && revealButton) {
       showing ? "Show referral code" : "Hide referral code",
     );
     revealButton.title = showing ? "Show referral code" : "Hide referral code";
+  });
+}
+
+if (submissionForm && submissionStatus) {
+  submissionForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const submitButton = submissionForm.querySelector('button[type="submit"]');
+    const formData = new FormData(submissionForm);
+
+    submitButton.disabled = true;
+    submissionStatus.hidden = false;
+    submissionStatus.textContent = "Sending your response...";
+
+    try {
+      const response = await fetch(submissionForm.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.get("name"),
+          favoriteColor: formData.get("favoriteColor"),
+        }),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        submissionStatus.textContent =
+          result.error || "The response could not be sent. Please try again.";
+        return;
+      }
+
+      submissionStatus.textContent = "Thanks! Your response has been sent.";
+      submissionForm.reset();
+    } catch {
+      submissionStatus.textContent =
+        "Could not reach the server. Please try again.";
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 }

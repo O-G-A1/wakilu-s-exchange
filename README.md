@@ -6,8 +6,10 @@
 npm start
 ```
 
-Then open `http://localhost:3000`. The home page also loads at any unrecognized
-path, such as `/anything`. Complete both fields to continue to the confirmation
-page. The form does not transmit or store responses. The confirmation page
-generates a QR code containing a random ID in your browser; the ID is not saved
-or sent anywhere.
+Then open `http://localhost:3000` for the static page. This local server does
+not run the notification function; deploy to Vercel to test email delivery.
+
+Configure `RESEND_API_KEY`, `EMAIL_TO`, and `EMAIL_FROM` in the Vercel project's
+environment variables, then redeploy. `EMAIL_FROM` must use a sender address
+verified with Resend. The form posts submissions to the Vercel function at
+`/api/submit`, which emails the name and favorite color to `EMAIL_TO`.

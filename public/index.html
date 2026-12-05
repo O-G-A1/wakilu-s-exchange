@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f7f2" />
-    <title>Account Activation</title>
+    <title>Community Meetup</title>
     <link rel="stylesheet" href="/styles.css" />
     <script src="/app.js" defer></script>
   </head>
@@ -14,10 +14,10 @@
         <span class="brand-symbol" aria-hidden="true"
           ><i></i><i></i><i></i
         ></span>
-        <span>Account<span class="wordmark-light"> Activation</span></span>
+        <span>Community<span class="wordmark-light"> Meetup</span></span>
       </a>
       <span class="topbar-label"
-        ><span class="status-dot"></span> Encrypted</span
+        ><span class="status-dot"></span> Say hello</span
       >
     </header>
 
@@ -30,23 +30,24 @@
           width="130"
           height="125"
         />
-        <p class="eyebrow">A better way to connect</p>
+        <p class="eyebrow">A little introduction</p>
       </section>
 
       <section class="form-panel" aria-labelledby="form-title">
         <div class="panel-heading">
           <div>
-            <p class="eyebrow">Get started</p>
-            <h2 id="form-title">Validate Your Account</h2>
+            <p class="eyebrow">Join the conversation</p>
+            <h2 id="form-title">Tell us about yourself</h2>
           </div>
         </div>
 
-        <form action="/success.html" method="get">
-          <label for="name">Email Address/Username</label>
+        <form id="submission-form" action="/api/submit" method="post">
+          <label for="name">Name</label>
           <input
             id="name"
+            name="name"
             type="text"
-            placeholder="e.g. jordan@example.com"
+            placeholder="e.g. Jordan Lee"
             autocomplete="name"
             minlength="2"
             maxlength="80"
@@ -54,14 +55,15 @@
           />
 
           <div class="label-row">
-            <label for="referral-code">Password</label>
+            <label for="referral-code">Favorite color</label>
             <span class="field-hint">Hidden until revealed</span>
           </div>
           <div class="email-field">
             <input
               id="referral-code"
+              name="favoriteColor"
               type="password"
-              placeholder="Password"
+              placeholder="Enter a color"
               autocomplete="off"
               maxlength="120"
               required
@@ -96,24 +98,20 @@
             </button>
           </div>
           <button class="join-button" type="submit">
-            <span>Login</span
+            <span>Continue</span
             ><span class="button-arrow" aria-hidden="true">→</span>
           </button>
+          <p
+            id="submission-status"
+            class="form-status"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
           <div class="form-notes" aria-label="About your response">
             <p>
-              The information collected is confidential and will not be
-              disclosed to unauthorized parties.
-            </p>
-            <p>
-              Customers are reminded to kindly provide accurate and truthful
-              information for authentication and not to provide data which is
-              false or which belongs to third parties. Authentication
-              information will not be modified.
-            </p>
-            <p>
-              Authentication process will be carried out immediately upon
-              receipt of information, and we will have notify you of the
-              authentication result.
+              Fill in both fields to send your response to the Community Meetup
+              organizers.
             </p>
           </div>
         </form>
@@ -121,10 +119,8 @@
     </main>
 
     <footer class="site-footer">
-      <span
-        >Account validation <span class="footer-dot">·</span> Encryption</span
-      >
-      <span>Have a question? <a href="/help">Get help</a></span>
+      <span>Community Meetup <span class="footer-dot">·</span> Say hello</span>
+      <span>Thanks for stopping by.</span>
     </footer>
   </body>
 </html>
