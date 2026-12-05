@@ -1,6 +1,7 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
+const submit = require("./api/submit");
 
 const port = Number(process.env.PORT) || 3000;
 const publicDirectory = path.join(__dirname, "public");
@@ -21,6 +22,79 @@ const server = http.createServer((request, response) => {
     request.url,
     `http://${request.headers.host || "localhost"}`,
   );
+
+  if (url.pathname === "/api/submit") {
+    if (request.method !== "POST") {
+      response.writeHead(405, {
+        Allow: "POST",
+        "Content-Type": "application/json; charset=utf-8",
+      });
+      response.end(JSON.stringify({ error: "Method not allowed." }));
+      return;
+    }
+
+    let requestBody = "";
+    let bodySize = 0;
+    request.setEncoding("utf8");
+    request.on("data", (chunk) => {
+      bodySize += Buffer.byteLength(chunk);
+      if (bodySize <= 8192) requestBody += chunk;
+    });
+    request.on("end", async () => {
+      if (bodySize > 8192) {
+        response.writeHead(413, {
+          "Content-Type": "application/json; charset=utf-8",
+        });
+        response.end(JSON.stringify({ error: "Submission is too large." }));
+        return;
+      }
+
+      let body;
+      try {
+        body = JSON.parse(requestBody);
+      } catch {
+        response.writeHead(400, {
+          "Content-Type": "application/json; charset=utf-8",
+        });
+        response.end(JSON.stringify({ error: "Invalid request body." }));
+        return;
+      }
+
+      const apiResponse = {
+        setHeader(name, value) {
+          response.setHeader(name, value);
+          return this;
+        },
+        status(statusCode) {
+          response.statusCode = statusCode;
+          return this;
+        },
+        json(payload) {
+          response.setHeader(
+            "Content-Type",
+            "application/json; charset=utf-8",
+          );
+          response.end(JSON.stringify(payload));
+          return this;
+        },
+      };
+
+      try {
+        await submit({ method: request.method, body }, apiResponse);
+      } catch (error) {
+        console.error("Local submission handler failed:", error);
+        if (!response.headersSent) {
+          response.writeHead(500, {
+            "Content-Type": "application/json; charset=utf-8",
+          });
+          response.end(
+            JSON.stringify({ error: "The submission could not be processed." }),
+          );
+        }
+      }
+    });
+    return;
+  }
 
   if (request.method === "GET") {
     const [fileName, contentType] =

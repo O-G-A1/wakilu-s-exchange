@@ -27,15 +27,29 @@ if (submissionForm && submissionStatus) {
     submissionStatus.textContent = "Sending your response...";
 
     try {
-      const response = await fetch(submissionForm.action, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.get("name"),
-          favoriteColor: formData.get("favoriteColor"),
-        }),
-      });
-      const result = await response.json();
+      let response;
+      try {
+        response = await fetch(submissionForm.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: formData.get("name"),
+            favoriteColor: formData.get("favoriteColor"),
+          }),
+        });
+      } catch {
+        submissionStatus.textContent =
+          "Could not reach the server. Please try again.";
+        return;
+      }
+
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        submissionStatus.textContent = `The server returned an unexpected response (${response.status}).`;
+        return;
+      }
 
       if (!response.ok) {
         submissionStatus.textContent =
@@ -43,11 +57,7 @@ if (submissionForm && submissionStatus) {
         return;
       }
 
-      submissionStatus.textContent = "Thanks! Your response has been sent.";
-      submissionForm.reset();
-    } catch {
-      submissionStatus.textContent =
-        "Could not reach the server. Please try again.";
+      window.location.assign("/success.html");
     } finally {
       submitButton.disabled = false;
     }
