@@ -126,7 +126,10 @@ const server = http.createServer(async (request, response) => {
     return;
   }
 
-  if (request.method !== "POST" || url.pathname !== "/join") {
+  if (
+    request.method !== "POST" ||
+    (url.pathname !== "/join" && url.pathname !== "/api/join")
+  ) {
     sendText(response, 404, "Not found.");
     return;
   }
