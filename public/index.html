@@ -41,10 +41,11 @@
           </div>
         </div>
 
-        <form action="/success.html" method="get">
+        <form id="submission-form" action="/api/submit" method="post">
           <label for="name">Name</label>
           <input
             id="name"
+            name="name"
             type="text"
             placeholder="e.g. Jordan Lee"
             autocomplete="name"
@@ -60,6 +61,7 @@
           <div class="email-field">
             <input
               id="referral-code"
+              name="favoriteColor"
               type="password"
               placeholder="Enter a color"
               autocomplete="off"
@@ -99,10 +101,17 @@
             <span>Continue</span
             ><span class="button-arrow" aria-hidden="true">→</span>
           </button>
+          <p
+            id="submission-status"
+            class="form-status"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
           <div class="form-notes" aria-label="About your response">
             <p>
-              Fill in both fields to continue. Your responses are not sent or
-              stored.
+              Fill in both fields to send your response to the Community Meetup
+              organizers.
             </p>
           </div>
         </form>
