@@ -22,8 +22,9 @@ const server = http.createServer((request, response) => {
     `http://${request.headers.host || "localhost"}`,
   );
 
-  if (request.method === "GET" && publicFiles[url.pathname]) {
-    const [fileName, contentType] = publicFiles[url.pathname];
+  if (request.method === "GET") {
+    const [fileName, contentType] =
+      publicFiles[url.pathname] || publicFiles["/"];
     fs.readFile(path.join(publicDirectory, fileName), (error, content) => {
       if (error) {
         response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
