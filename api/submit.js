@@ -1,4 +1,4 @@
-const RESEND_ENDPOINT = "https://api.resend.com/emails";
+const FORMSPARK_ENDPOINT = "https://submit-form.com";
 
 module.exports = async function submit(request, response) {
   if (request.method !== "POST") {
@@ -21,49 +21,49 @@ module.exports = async function submit(request, response) {
     return response.status(400).json({ error: "Please check both fields." });
   }
 
-  const { RESEND_API_KEY, EMAIL_TO, EMAIL_FROM } = process.env;
-  if (!RESEND_API_KEY || !EMAIL_TO || !EMAIL_FROM) {
-    console.error(
-      "Email notifications require RESEND_API_KEY, EMAIL_TO, and EMAIL_FROM.",
-    );
+  const formId = process.env.FORMSPARK_FORM_ID?.trim();
+  if (!formId) {
+    console.error("Formspark submissions require FORMSPARK_FORM_ID.");
     return response
       .status(500)
-      .json({ error: "Email notifications are not configured." });
+      .json({ error: "Form submissions are not configured." });
   }
 
-  let resendResponse;
+  let formsparkResponse;
   try {
-    resendResponse = await fetch(RESEND_ENDPOINT, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${RESEND_API_KEY}`,
-        "Content-Type": "application/json",
+    formsparkResponse = await fetch(
+      `${FORMSPARK_ENDPOINT}/${encodeURIComponent(formId)}`,
+      {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          favoriteColor,
+          _email: { subject: "New Community Meetup submission" },
+        }),
       },
-      body: JSON.stringify({
-        from: EMAIL_FROM,
-        to: [EMAIL_TO],
-        subject: "New Community Meetup submission",
-        text: `Name: ${name}\nFavorite color: ${favoriteColor}`,
-      }),
-    });
+    );
   } catch (error) {
-    console.error("Unable to reach Resend:", error);
+    console.error("Unable to reach Formspark:", error);
     return response
       .status(502)
-      .json({ error: "The notification service could not be reached." });
+      .json({ error: "The form service could not be reached." });
   }
 
-  if (!resendResponse.ok) {
-    const errorDetails = await resendResponse.text();
+  if (!formsparkResponse.ok) {
+    const errorDetails = await formsparkResponse.text();
     console.error(
-      "Resend rejected the email request with status",
-      resendResponse.status,
+      "Formspark rejected the submission with status",
+      formsparkResponse.status,
       errorDetails,
     );
     return response
       .status(502)
-      .json({ error: "The notification could not be sent. Please try again." });
+      .json({ error: "The response could not be submitted. Please try again." });
   }
 
-  return response.status(200).json({ message: "Submission sent." });
+  return response.status(200).json({ message: "Submission accepted." });
 };

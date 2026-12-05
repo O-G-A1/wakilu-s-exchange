@@ -7,9 +7,10 @@ npm start
 ```
 
 Then open `http://localhost:3000`. The local server handles submissions too,
-provided the required email variables are set in `.env`.
+provided `FORMSPARK_FORM_ID` is set in `.env`.
 
-Configure `RESEND_API_KEY`, `EMAIL_TO`, and `EMAIL_FROM` in the Vercel project's
-environment variables, then redeploy. `EMAIL_FROM` must use a sender address
-verified with Resend. The form posts submissions to the Vercel function at
-`/api/submit`, which emails the name and favorite color to `EMAIL_TO`.
+Create a form in Formspark, add notification recipients in its dashboard, and
+set `FORMSPARK_FORM_ID` in the Vercel project's environment variables. Redeploy
+after changing the variable. The `/api/submit` endpoint forwards the name and
+favorite color to Formspark; Formspark stores the submission and sends the
+configured notifications.
