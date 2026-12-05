@@ -1,0 +1,12 @@
+{
+  "name": "referral-join",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small referral submission website",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "engines": {
+    "node": ">=22.9"
+  }
+}

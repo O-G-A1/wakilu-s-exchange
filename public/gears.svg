@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 235" fill="none">
+  <defs>
+    <mask id="small-gear" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="235">
+      <rect width="240" height="235" fill="black" />
+      <circle cx="170" cy="58" r="47" fill="white" />
+      <circle cx="214" cy="58" r="10" fill="black" />
+      <circle cx="201" cy="27" r="10" fill="black" />
+      <circle cx="170" cy="14" r="10" fill="black" />
+      <circle cx="139" cy="27" r="10" fill="black" />
+      <circle cx="126" cy="58" r="10" fill="black" />
+      <circle cx="139" cy="89" r="10" fill="black" />
+      <circle cx="170" cy="102" r="10" fill="black" />
+      <circle cx="201" cy="89" r="10" fill="black" />
+      <circle cx="170" cy="58" r="15" fill="black" />
+    </mask>
+    <mask id="large-gear" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="235">
+      <rect width="240" height="235" fill="black" />
+      <circle cx="92" cy="145" r="79" fill="white" />
+      <circle cx="163" cy="145" r="15" fill="black" />
+      <circle cx="142.2" cy="94.8" r="15" fill="black" />
+      <circle cx="92" cy="74" r="15" fill="black" />
+      <circle cx="41.8" cy="94.8" r="15" fill="black" />
+      <circle cx="21" cy="145" r="15" fill="black" />
+      <circle cx="41.8" cy="195.2" r="15" fill="black" />
+      <circle cx="92" cy="216" r="15" fill="black" />
+      <circle cx="142.2" cy="195.2" r="15" fill="black" />
+      <circle cx="92" cy="145" r="24" fill="black" />
+    </mask>
+  </defs>
+  <circle cx="170" cy="58" r="47" fill="#35B8E7" mask="url(#small-gear)" />
+  <circle cx="92" cy="145" r="79" fill="#35B8E7" mask="url(#large-gear)" />
+</svg>
