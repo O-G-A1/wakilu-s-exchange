@@ -125,7 +125,7 @@ body {
 }
 .hero-gears {
   display: block;
-  width: min(250px, 72vw);
+  width: min(150px, 72vw);
   height: auto;
   margin: 0 0 24px;
   filter: drop-shadow(0 10px 12px rgba(25, 117, 153, 0.1));
@@ -435,7 +435,7 @@ form > input:focus,
 }
 .success-gears {
   display: block;
-  width: min(220px, 64vw);
+  width: min(150px, 64vw);
   height: auto;
   margin: 0 auto 28px;
   filter: drop-shadow(0 10px 12px rgba(25, 117, 153, 0.1));
