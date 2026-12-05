@@ -116,7 +116,7 @@ body {
   width: min(1030px, calc(100% - 64px));
   min-height: calc(100vh - 156px);
   margin: 0 auto;
-  padding: 66px 0 78px;
+  padding: 28px 0;
 }
 
 .intro {
@@ -127,7 +127,7 @@ body {
   display: block;
   width: min(130px, 72vw);
   height: min(125px, 72vw);
-  margin: 0 0 24px;
+  margin: 0 0 12px;
   filter: drop-shadow(0 10px 12px rgba(25, 117, 153, 0.1));
 }
 .eyebrow {
@@ -192,7 +192,7 @@ h1 em {
 
 .form-panel {
   position: relative;
-  padding: 36px 36px 30px;
+  padding: 24px 30px 22px;
   border: 1px solid var(--line);
   border-radius: 5px;
   background: var(--white);
@@ -243,7 +243,7 @@ h1 em {
 
 form label {
   display: block;
-  margin-bottom: 9px;
+  margin-bottom: 6px;
   color: var(--ink);
   font-size: 12px;
   font-weight: 700;
@@ -251,7 +251,7 @@ form label {
 form > input:not(.honeypot),
 .email-field input {
   width: 100%;
-  height: 49px;
+  height: 44px;
   padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 3px;
@@ -277,7 +277,7 @@ form > input:focus,
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-top: 20px;
+  margin-top: 13px;
 }
 .field-hint {
   color: #8c978e;
@@ -353,7 +353,7 @@ form > input:focus,
   justify-content: space-between;
   width: 100%;
   height: 52px;
-  margin-top: 25px;
+  margin-top: 16px;
   padding: 0 17px 0 20px;
   border: 0;
   border-radius: 3px;
@@ -379,8 +379,8 @@ form > input:focus,
 }
 .form-notes {
   display: grid;
-  gap: 9px;
-  margin-top: 18px;
+  gap: 5px;
+  margin-top: 12px;
 }
 .form-notes p {
   display: grid;
@@ -388,8 +388,8 @@ form > input:focus,
   column-gap: 8px;
   margin: 0;
   color: #7d8981;
-  font-size: 11px;
-  line-height: 1.65;
+  font-size: 10px;
+  line-height: 1.45;
 }
 .form-notes p::before {
   content: "◇";
@@ -489,10 +489,10 @@ form > input:focus,
   }
   .page-shell {
     grid-template-columns: 1fr;
-    gap: 34px;
+    gap: 20px;
     width: min(100% - 40px, 520px);
     min-height: auto;
-    padding: 54px 0 58px;
+    padding: 24px 0 28px;
   }
   .intro h1 {
     font-size: clamp(43px, 12vw, 58px);
@@ -501,7 +501,7 @@ form > input:focus,
     margin-bottom: 23px;
   }
   .form-panel {
-    padding: 30px 24px 25px;
+    padding: 22px 20px 18px;
   }
   .form-panel::before {
     left: 24px;
